@@ -65,6 +65,7 @@
     <a href="#workspaces">Workspaces</a>
     <a href="#parallel">Many conversations</a>
     <a href="#review">Pinboard &amp; review</a>
+    <a href="#git">Git</a>
     <a href="#files">Files</a>
     <a href="#clients">Clients &amp; remote</a>
     <a href="#extend">Extending it</a>
@@ -252,14 +253,31 @@
     <h2>Pinboard and code review</h2>
     <ul class="feats">
       <li>A Pinboard beside the conversation, toggled with <kbd>⌥⌘P</kbd>.</li>
-      <li>Pin a live file, the project tree, the plan, the todo list, project memory or running tasks.</li>
+      <li>Pin a live file, the project tree, Git, the plan, the todo list, project memory or running tasks.</li>
+      <li>The agent can pin things for you to look at, or a page it has made.</li>
       <li>Pop a pinboard out into its own window or browser tab.</li>
-      <li>The Git pin reviews every repository under the project, with branch and upstream drift.</li>
       <li>Review uncommitted, staged, unstaged, branch or last-commit changes — or any <code>git diff</code> range.</li>
-      <li>Comment on lines of a diff, then send all the comments to the agent at once.</li>
+      <li>Comment on lines of a diff, then paste every comment into the prompt at once.</li>
       <li>Diffs side by side or unified, with as much context as you want, up to the whole file.</li>
       <li>Right-click any selection to put a reference to it in the prompt.</li>
       <li>Git status and task-progress cards in the sidebar.</li>
+    </ul>
+  </div>
+
+  <div class="section" id="git">
+    <h2>Git</h2>
+    <ul class="feats">
+      <li>The Git pin is a full git client in the Pinboard, for every repository under the project.</li>
+      <li>It is an extension: a Pinboard tab from Juggler Core, written against the public SDK.</li>
+      <li>Connected to a remote server, it is a git client for that machine's repositories.</li>
+      <li>Stage and commit whole files, or just the lines you pick in a diff.</li>
+      <li>The conversation can write the commit message from the staged diff.</li>
+      <li>History as a commit graph, filtered by message or commit id, with blame in its diffs.</li>
+      <li>Branches, tags, stashes and worktrees; checkout, merge, rebase and cherry-pick.</li>
+      <li>Reword, squash, drop or revert commits; amend the last one.</li>
+      <li>Fetch, pull and push, with branch and upstream drift always in view.</li>
+      <li>Hand merge conflicts to the conversation, or resolve them yourself.</li>
+      <li>Discards and resets can be undone, and the reflog is a view of History.</li>
     </ul>
   </div>
 
