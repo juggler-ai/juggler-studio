@@ -1,13 +1,13 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:06.452
+00:00:00.000 --> 00:00:06.504
 Only npm test needs permission. The rest is read-only.
 
 2
-00:00:08.049 --> 00:00:11.256
+00:00:08.143 --> 00:00:11.351
 The rerun doesn't ask. The rule covers it.
 
 3
-00:00:12.111 --> 00:00:15.986
+00:00:12.336 --> 00:00:16.213
 Rules are listed here, and can be edited or removed.

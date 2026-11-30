@@ -1,17 +1,17 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:03.404
+00:00:00.000 --> 00:00:03.312
 The Git pin is a git client beside the conversation.
 
 2
-00:00:03.404 --> 00:00:09.663
+00:00:03.313 --> 00:00:09.547
 Comment on any line the agent changed.
 
 3
-00:00:09.663 --> 00:00:17.399
+00:00:09.547 --> 00:00:17.367
 The comments become the agent's next prompt.
 
 4
-00:00:17.399 --> 00:00:26.403
+00:00:17.367 --> 00:00:26.238
 Then stage and commit, from the same pin.
