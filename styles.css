@@ -1,6 +1,7 @@
 /* House style: an engineering document. Cool paper on a faint dot grid,
    hairline rules, numbered sections with their number in a margin column,
-   mono for every label, square corners. The media breaks out of the text
+   square corners. Labels are set in the sans; the mono is kept for code and
+   for the § and point numbers, where it reads as a reference. The media breaks out of the text
    column to the full page width, because the UI is the argument. */
 :root{
   --paper:#f5f4f0; --paper-2:#ebe9e3;
@@ -45,7 +46,7 @@ html,body{min-height:100%;}
   margin-bottom:5rem;padding-bottom:1.125rem;border-bottom:.0625rem solid var(--ink);}
 .topbar-right{display:flex;align-items:center;gap:1.75rem;}
 .gh-top{display:inline-flex;align-items:center;gap:.4375rem;color:var(--ink-2);flex:0 0 auto;
-  font-family:var(--mono);font-size:.75rem;letter-spacing:.06rem;text-transform:uppercase;text-decoration:none;}
+  font-size:.875rem;font-weight:500;text-decoration:none;}
 .gh-top svg{width:1rem;height:1rem;display:block;fill:currentColor;}
 .gh-top:hover{color:var(--accent);}
 .topnav{display:flex;align-items:center;gap:1.75rem;}
@@ -54,7 +55,7 @@ html,body{min-height:100%;}
 .dl{position:relative;}
 .dl-btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--ink);color:var(--paper);
   border:.0625rem solid var(--ink);border-radius:.125rem;padding:.5625rem 1rem;
-  font-family:var(--mono);font-size:.75rem;font-weight:500;letter-spacing:.04rem;
+  font-family:var(--sans);font-size:.875rem;font-weight:600;
   cursor:pointer;text-decoration:none;white-space:nowrap;}
 .dl-btn svg{width:.875rem;height:.875rem;display:block;}
 .dl-btn:hover{background:var(--accent);border-color:var(--accent);color:var(--paper);}
@@ -62,18 +63,23 @@ html,body{min-height:100%;}
 .dl-btn-2{background:transparent;color:var(--ink);}
 
 /* the platform line under the hero buttons, read like a datasheet footnote */
-.platforms{margin:.875rem 0 0;font-family:var(--mono);font-size:.75rem;color:var(--ink-3);}
+.platforms{margin:.875rem 0 0;font-size:.8125rem;color:var(--ink-3);}
 .platforms .sp{color:var(--rule);margin:0 .25rem;}
+/* the trust line straight under the hero buttons: the three facts a sceptic
+   checks first, a shade stronger than the platforms footnote beneath it */
+.trust{margin:1rem 0 0;font-size:.875rem;font-weight:500;color:var(--ink-2);}
+.trust .sp{color:var(--rule);margin:0 .25rem;}
+.trust span:not(.sp){white-space:nowrap;}
 
 /* "works with": the provider marks as one quiet ruled row. The marks are
    black single-colour SVGs, so dark mode inverts them as it does the wordmark. */
 .works{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.5rem;margin:2.25rem 0 0;padding:.875rem 0;
   border-top:.0625rem solid var(--rule);border-bottom:.0625rem solid var(--rule);}
-.works-k{margin:0;font-family:var(--mono);font-size:.6875rem;letter-spacing:.13rem;text-transform:uppercase;}
+.works-k{margin:0;font-size:.6875rem;font-weight:600;letter-spacing:.08rem;text-transform:uppercase;}
 .works-k a{color:var(--accent);text-decoration:none;}
 .works-logos{display:flex;flex-wrap:wrap;align-items:center;gap:.625rem 1.375rem;margin:0;padding:0;list-style:none;}
 .works-logos li{display:inline-flex;align-items:center;gap:.4375rem;
-  font-family:var(--mono);font-size:.75rem;color:var(--ink-2);white-space:nowrap;}
+  font-size:.8125rem;color:var(--ink-2);white-space:nowrap;}
 .works-logos img,.providers img{width:1.125rem;height:1.125rem;display:block;flex:0 0 auto;
   filter:var(--wm-filter);opacity:.8;}
 .works-more a{color:var(--ink-3);text-decoration:none;}
@@ -86,27 +92,51 @@ main > .lede{font-size:1.1875rem;}
 .lede:last-of-type{margin-bottom:0;}
  .lede .q{color:var(--ink);font-family:var(--mono);font-size:.9375rem;}
  .lede a .di{width:1.1rem;height:1.1rem;vertical-align:-.165rem;margin-right:.275rem;fill:currentColor;}
-/* hero chips: the free/open/private facts as a spec strip — one ruled row of
-   mono cells, read like a datasheet header and nothing like a button */
-.chips{display:flex;flex-wrap:wrap;margin:2.25rem 0 0;padding:0;list-style:none;
-  border-top:.0625rem solid var(--ink);border-bottom:.0625rem solid var(--rule);
-  font-family:var(--mono);font-size:.75rem;font-weight:500;letter-spacing:.06rem;text-transform:uppercase;color:var(--ink);}
-.chips li{white-space:nowrap;padding:.6875rem 1.25rem .6875rem 0;}
-.chips li + li{padding-left:1.25rem;border-left:.0625rem solid var(--rule);}
-.chips li::before{content:'+';color:var(--accent);margin-right:.5rem;}
+
+/* The hero, split: the headline and the way to get it own the left column at
+   a size up from every other h1; the right column explains it, its strapline
+   in ink, then the paragraph, then the tools as a ruled list — a spec, not a
+   row of badges. It starts at the page's edge rather than the text column,
+   because nothing in it is a numbered section. Under 52rem the columns
+   dissolve (display: contents) and the pieces stack in reading order. */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:3.5rem;align-items:start;}
+.hero h1{font-size:3.625rem;line-height:1.03;letter-spacing:-.09rem;margin:0;max-width:none;}
+.hero .dl-cta{margin-top:1.75rem;}
+.hero-strap{margin:0 0 1rem;font-size:1.3125rem;line-height:1.4;color:var(--ink);text-wrap:pretty;}
+.hero-body{margin:0 0 1.5rem;font-size:1rem;line-height:1.55;color:var(--ink-2);}
+.hero-tools{margin:0;padding:0;list-style:none;border-top:.0625rem solid var(--ink);
+  font-size:1rem;font-weight:500;color:var(--ink);}
+.hero-tools li{padding:.4375rem 0;border-bottom:.0625rem solid var(--rule);}
+.hero-tools li::before{content:'+';color:var(--accent);margin-right:.625rem;}
+
+@media (max-width:66rem){
+  .hero{gap:2.5rem;}
+  .hero h1{font-size:3.25rem;letter-spacing:-.075rem;}
+}
+
+@media (max-width:52rem){
+  .hero{display:flex;flex-direction:column;gap:0;}
+  .hero-l,.hero-r{display:contents;}
+  .hero h1{order:0;margin-bottom:1.25rem;}
+  .hero-strap{order:1;}
+  .hero-body{order:2;}
+  .hero-tools{order:3;align-self:stretch;}
+  .hero .dl-cta{order:4;}
+  .hero .trust{order:5;}
+}
 
 kbd{display:inline-block;font-family:var(--mono);font-size:.8125rem;line-height:1.3;color:var(--ink);
   padding:.0625rem .375rem;background:var(--paper-2);border:.0625rem solid var(--rule);
   border-bottom-width:.125rem;border-radius:.1875rem;}
 
 .error-page{min-height:100%;display:flex;flex-direction:column;justify-content:center;}
-.error-page .code{font-family:var(--mono);font-size:.6875rem;letter-spacing:.14rem;text-transform:uppercase;
+.error-page .code{font-size:.6875rem;font-weight:600;letter-spacing:.08rem;text-transform:uppercase;
   color:var(--accent);margin:0 0 1.125rem;}
 .error-page h1{margin-bottom:1.375rem;}
 .error-page p:not(.code){font-size:1.1875rem;line-height:1.55;color:var(--ink-2);margin:0 0 1.75rem;max-width:30rem;}
 .error-page .home{display:inline-flex;align-items:center;gap:.5625rem;background:var(--ink);color:var(--paper);
   border:.0625rem solid var(--ink);border-radius:.125rem;padding:.6875rem 1.0625rem;
-  font-family:var(--mono);font-size:.8125rem;font-weight:500;
+  font-size:.875rem;font-weight:600;
   text-decoration:none;white-space:nowrap;width:fit-content;}
 .error-page .home:hover{background:var(--accent);border-color:var(--accent);color:var(--paper);}
 
@@ -145,6 +175,11 @@ video.shot{object-fit:contain;}
 .shot-wide{max-width:52rem;margin-inline:auto;}
 /* Lead/hero shot: less air above. */
 .lead-shot{margin-top:3.5rem;}
+/* The hero shot is a window capture (1920×1226), not the 64/47 of the others. */
+.shot-hero{aspect-ratio:1920/1226;}
+.lead-shot:has(.shot-hero){margin-top:2.25rem;}
+.downloads .platforms{margin-top:1.125rem;}
+.section > .points + .lede{margin-top:1.75rem;}
 /* Clips: one per row at the full page width, 16:9. main.js plays each while it
    is in view and pauses it when it leaves, draws its progress line, and sets its
    current caption cue as page text under it. The caption line reserves two
@@ -156,7 +191,7 @@ video.shot{object-fit:contain;}
 .clip-progress{height:.125rem;margin-top:.5rem;background:var(--rule);overflow:hidden;}
 .clip-progress span{display:block;height:100%;background:var(--accent);transform-origin:left center;transform:scaleX(0);}
 .clip-cap{margin:.75rem 0 0;min-height:2.8rem;max-width:44rem;font-size:1rem;line-height:1.4;color:var(--ink-2);}
-.cap{margin-top:.75rem;font-family:var(--mono);font-size:.75rem;color:var(--ink-3);line-height:1.6;text-align:center;}
+.cap{margin-top:.75rem;font-size:.875rem;color:var(--ink-3);line-height:1.6;text-align:center;}
 .cap b{color:var(--ink-2);font-weight:500;}
 
 /* Wide screens: a margin column holds the section number, the prose sits in
@@ -167,7 +202,7 @@ video.shot{object-fit:contain;}
   .section:has(> h2)::before{grid-column:1;grid-row:1;margin:.5rem 0 0;}
   .section > .clip,.section > figure,.lead-shot > .cap{grid-column:1 / -1;}
   .section.downloads{display:block;}
-  main > h1,main > .lede,main > .chips,main > .dl-cta,main > .platforms,main > .works,main > .feat-index{
+  main > h1,main > .lede,main > .dl-cta,main > .trust,main > .platforms,main > .works,main > .feat-index{
     margin-left:calc(var(--margin-col) + 2rem);}
 }
 
@@ -209,6 +244,9 @@ video.shot{object-fit:contain;}
   font-family:var(--mono);font-size:.6875rem;font-weight:500;letter-spacing:.06rem;color:var(--accent);}
 .points p{margin:0;color:var(--ink-2);font-size:.9375rem;line-height:1.55;}
 .points code{font-family:var(--mono);font-size:.8125rem;}
+/* the tool tiles: each opens on a small still of its Pinboard tab, cropped from
+   the top left so the tab rail stays in frame. Six pictures, no click needed. */
+.tiles .tile-shot{aspect-ratio:4/3;margin:0 0 1rem;border:.0625rem solid var(--rule);background:var(--paper-2);}
 
 .more-link{margin-top:1.5rem;}
 .more-link a{font-weight:500;}
@@ -219,29 +257,29 @@ video.shot{object-fit:contain;}
 .flow li{position:relative;padding:.875rem 1.5rem .875rem 0;font-size:.9375rem;line-height:1.45;color:var(--ink-2);}
 .flow li + li{padding-left:1.5rem;border-left:.0625rem solid var(--rule);}
 .flow li + li::before{content:'→';position:absolute;left:-.4375rem;top:.75rem;padding:0 .0625rem;
-  background:var(--paper);color:var(--accent);font-family:var(--mono);font-size:.8125rem;}
-.flow .k{display:block;margin-bottom:.25rem;font-family:var(--mono);font-size:.6875rem;font-weight:500;
-  letter-spacing:.06rem;text-transform:uppercase;color:var(--ink);}
+  background:var(--paper);color:var(--accent);font-size:.8125rem;}
+.flow .k{display:block;margin-bottom:.25rem;font-size:.6875rem;font-weight:600;
+  letter-spacing:.08rem;text-transform:uppercase;color:var(--ink);}
 
 /* the provider list, grouped by how you sign in */
 .providers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75rem 2.5rem;margin:2rem 0 1.5rem;}
 .providers h3{margin:0 0 .625rem;padding-bottom:.5rem;border-bottom:.0625rem solid var(--rule);
-  font-family:var(--mono);font-size:.6875rem;font-weight:500;letter-spacing:.13rem;text-transform:uppercase;color:var(--accent);}
+  font-size:.6875rem;font-weight:600;letter-spacing:.08rem;text-transform:uppercase;color:var(--accent);}
 .providers ul{margin:0;padding:0;list-style:none;}
 .providers li{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .625rem;padding:.3125rem 0;font-size:.9375rem;color:var(--ink);}
 .providers li img,.providers .glyph{align-self:center;}
 .providers .glyph{display:inline-flex;align-items:center;justify-content:center;width:1.125rem;height:1.125rem;flex:0 0 auto;
-  font-family:var(--mono);font-size:.625rem;font-weight:500;color:var(--paper);background:var(--ink-2);border-radius:.125rem;}
+  font-size:.625rem;font-weight:600;color:var(--paper);background:var(--ink-2);border-radius:.125rem;}
 .providers li > span:not(.glyph){flex-basis:100%;padding-left:1.75rem;font-size:.8125rem;color:var(--ink-3);}
 .providers code{font-family:var(--mono);font-size:.75rem;}
 
-/* FAQ: one ruled row per question; the marker is a mono +/−, not the triangle */
+/* FAQ: one ruled row per question; the marker is a +/−, not the triangle */
 .faq{border-top:.0625rem solid var(--ink);}
 .faq details{border-bottom:.0625rem solid var(--rule);}
 .faq summary{display:flex;justify-content:space-between;gap:1.25rem;padding:.9375rem 0;cursor:pointer;list-style:none;
   font-weight:600;font-size:1.0625rem;line-height:1.35;}
 .faq summary::-webkit-details-marker{display:none;}
-.faq summary::after{content:'+';flex:0 0 auto;font-family:var(--mono);font-weight:500;color:var(--accent);}
+.faq summary::after{content:'+';flex:0 0 auto;font-weight:500;color:var(--accent);}
 .faq details[open] summary::after{content:'−';}
 .faq summary:hover{color:var(--accent);}
 .faq summary:focus-visible{outline:.125rem solid var(--accent);outline-offset:.125rem;}
@@ -250,22 +288,22 @@ video.shot{object-fit:contain;}
 .faq b{color:var(--ink);font-weight:600;}
 .faq code{font-family:var(--mono);font-size:.8125rem;}
 
-/* features page: a jump index of mono cells, then one ruled two-column list of
+/* features page: a jump index of ruled cells, then one ruled two-column list of
    one-line features per section */
 .feat-index{display:flex;flex-wrap:wrap;gap:.375rem 1.25rem;margin:2.25rem 0 0;padding:.875rem 0;
   border-top:.0625rem solid var(--ink);border-bottom:.0625rem solid var(--rule);
-  font-family:var(--mono);font-size:.75rem;letter-spacing:.04rem;text-transform:uppercase;}
+  font-size:.875rem;font-weight:500;}
 .feat-index a{color:var(--ink-2);text-decoration:none;white-space:nowrap;}
 .feat-index a:hover{color:var(--accent);}
 .feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2.5rem;margin:.5rem 0 0;padding:0;
   list-style:none;border-top:.0625rem solid var(--ink);}
 .feats li{position:relative;padding:.5625rem 0 .5625rem 1.125rem;border-bottom:.0625rem solid var(--rule);
   font-size:.9375rem;line-height:1.5;color:var(--ink-2);}
-.feats li::before{content:'+';position:absolute;left:0;top:.5625rem;font-family:var(--mono);color:var(--accent);}
+.feats li::before{content:'+';position:absolute;left:0;top:.5625rem;color:var(--accent);}
 .feats code{font-family:var(--mono);font-size:.8125rem;color:var(--ink);}
 .feats kbd{font-size:.75rem;}
 .tag{display:inline-block;padding:0 .375rem;border:.0625rem solid var(--accent);border-radius:.125rem;
-  font-family:var(--mono);font-size:.625rem;font-weight:500;letter-spacing:.06rem;text-transform:uppercase;
+  font-size:.625rem;font-weight:600;letter-spacing:.06rem;text-transform:uppercase;
   line-height:1.6;color:var(--accent);vertical-align:.0625rem;}
 
 /* code blocks (extensions page) — scroll sideways rather than wrap, so a copied
@@ -281,7 +319,7 @@ video.shot{object-fit:contain;}
    their own — just a hairline between them */
 .get{display:grid;grid-template-columns:1fr 1fr;gap:2.75rem;}
 .get .card + .card{margin-left:-1.375rem;padding-left:1.375rem;border-left:.0625rem solid var(--rule);}
-.get .k{font-family:var(--mono);font-size:.6875rem;letter-spacing:.13rem;text-transform:uppercase;
+.get .k{font-size:.6875rem;font-weight:600;letter-spacing:.08rem;text-transform:uppercase;
   color:var(--accent);margin:0 0 .75rem;}
 .get h2{font-weight:600;font-size:1.375rem;letter-spacing:-.02rem;margin:0 0 .625rem;}
 .get p{margin:0 0 1.25rem;color:var(--ink-2);font-size:.9375rem;line-height:1.56;}
@@ -290,7 +328,7 @@ video.shot{object-fit:contain;}
 .get .sub{display:block;margin-top:.8125rem;font-size:.78125rem;color:var(--ink-3);}
 .get .ilink{display:inline-block;font-size:.9375rem;font-weight:500;color:var(--ink);text-decoration-color:var(--rule);}
 .get .ilink:hover{color:var(--accent);}
-.get-note{margin:1.625rem 0 0;font-family:var(--mono);font-size:.75rem;color:var(--ink-3);}
+.get-note{margin:1.625rem 0 0;font-size:.8125rem;color:var(--ink-3);}
 
 /* bottom download CTA: one distinct panel holding the two "what you get" cards,
    the primary button + per-OS links, and the friction-killers note */
@@ -299,10 +337,10 @@ video.shot{object-fit:contain;}
 .dl-cta{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;margin-top:1.875rem;}
 /* inline code chips sit on the panel's tint, so step back to the page colour */
 .downloads .get p code{background:var(--paper);}
-.downloads .dl-btn{font-size:.8125rem;padding:.6875rem 1.25rem;flex:0 0 auto;}
+.downloads .dl-btn{font-size:.9375rem;padding:.6875rem 1.25rem;flex:0 0 auto;}
 .downloads .get-note{margin:.9375rem 0 0;}
 .dl-os-list{display:flex;align-items:center;gap:.625rem;margin:0;
-  font-family:var(--mono);font-size:.8125rem;font-weight:500;}
+  font-size:.875rem;font-weight:500;}
 .dl-os-list a{color:var(--ink);text-decoration:none;}
 .dl-os-list a:hover{color:var(--accent);}
 .dl-os-list .sp{color:var(--rule);}
@@ -329,7 +367,7 @@ video.shot{object-fit:contain;}
 
 /* footer */
 .foot{margin-top:6rem;padding-top:1.25rem;border-top:.0625rem solid var(--ink);
-  font-family:var(--mono);font-size:.75rem;color:var(--ink-3);}
+  font-size:.8125rem;color:var(--ink-3);}
 .foot .row{display:flex;gap:1.25rem;flex-wrap:wrap;align-items:center;}
 .foot .row > *{white-space:nowrap;}
 .foot a{display:inline-flex;align-items:center;gap:.4375rem;}
@@ -337,7 +375,7 @@ video.shot{object-fit:contain;}
 .foot a{color:var(--ink-2);text-decoration:none;}
 .foot a:hover{color:var(--accent);}
 .foot .sp{color:var(--rule);}
-.foot .copy-r{margin-left:auto;color:var(--ink-3);font-size:.75rem;}
+.foot .copy-r{margin-left:auto;color:var(--ink-3);}
 .foot .tech{margin-top:.875rem;font-size:.75rem;letter-spacing:0;
   text-transform:none;color:var(--ink-3);}
 .foot .tech a{color:var(--ink-3);text-decoration-color:var(--rule);}
@@ -354,7 +392,6 @@ video.shot{object-fit:contain;}
   .lede,main > .lede{font-size:1.0625rem;}
   .lede a .di{width:1rem;height:1rem;vertical-align:-.15rem;margin-right:.25rem;}
   .section{margin-top:3.5rem;}
-  .chips li,.chips li + li{padding:.5rem .875rem .5rem 0;border-left:0;}
   .points{grid-template-columns:1fr;}
   .topbar-right{flex-wrap:wrap;gap:.875rem 1.125rem;}
   .topnav{gap:1.125rem;}
@@ -365,6 +402,8 @@ video.shot{object-fit:contain;}
   .points li,.points li:nth-child(2n){padding:1rem 0 1.125rem;border-left:0;}
   .two,.get{grid-template-columns:1fr;gap:1.75rem;}
   .get .card + .card{margin-left:0;padding:1.5rem 0 0;border-left:0;border-top:.0625rem solid var(--rule);}
+  .hero h1{font-size:2.25rem;letter-spacing:-.045rem;}
+  .hero-strap{font-size:1.1875rem;}
   .downloads{padding:1.5rem 1.25rem 1.375rem;}
   .foot .copy-r{margin-left:0;width:100%;margin-top:.25rem;}
   .clip-cap{font-size:.9375rem;}

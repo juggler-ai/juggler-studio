@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Juggler — for developers who don't trust a black box</title>
-<meta name="description" content="Juggler is the coding agent you can see inside. Open any step and see exactly what the model was sent and what came back; branch, rewind, edit and undo. Claude Code, Codex, Copilot, Gemini and Ollama behind one interface, direct to your provider. Open source, no account, from the developer behind JUCE, Tracktion and Cmajor." />
+<title>Juggler — a full set of visual dev tools, built around your agent</title>
+<meta name="description" content="Juggler is a development environment built around your coding agent: the conversation in the middle, with a git client, a terminal, your files, previews and quick edits around it. They run where the code lives, and look and work the same whether the project is on your laptop or a remote server, from a native desktop app or a browser. Open any step to see exactly what the model was sent. Open source core, no Juggler account, bring your own model — Juggler sells no tokens." />
 <link rel="canonical" href="https://juggler.studio/" />
 
 <!-- Icons -->
@@ -14,8 +14,8 @@
 <!-- Open Graph -->
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Juggler" />
-<meta property="og:title" content="Juggler — for developers who don't trust a black box" />
-<meta property="og:description" content="The coding agent you can see inside. Open any step and see exactly what the model was sent and what came back; branch, rewind, edit and undo. Claude Code, Codex, Copilot, Gemini and Ollama behind one interface, direct to your provider. Open source, no account." />
+<meta property="og:title" content="Juggler — a full set of visual dev tools, built around your agent" />
+<meta property="og:description" content="A full set of visual dev tools built around your coding agent: git, a terminal, your files, previews and quick edits around the conversation. One consistent window, whether the project is local or on a remote server. Every step open to inspection. Open source core, no Juggler account, bring your own model." />
 <meta property="og:url" content="https://juggler.studio/" />
 <meta property="og:image" content="https://juggler.studio/assets/og-image.png" />
 <meta property="og:image:width" content="1200" />
@@ -23,8 +23,8 @@
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Juggler — for developers who don't trust a black box" />
-<meta name="twitter:description" content="The coding agent you can see inside. Open any step and see exactly what the model was sent and what came back; branch, rewind, edit and undo. One interface for Claude Code, Codex, Copilot, Gemini and Ollama. Open source, no account." />
+<meta name="twitter:title" content="Juggler — a full set of visual dev tools, built around your agent" />
+<meta name="twitter:description" content="A full set of visual dev tools built around your coding agent: git, a terminal, your files, previews and quick edits around the conversation. One consistent window, whether the project is local or on a remote server. Every step open to inspection. Open source core, no Juggler account, bring your own model." />
 <meta name="twitter:image" content="https://juggler.studio/assets/og-image.png" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,30 +52,44 @@
 
   <main>
 
-  <h1>For developers who don't trust a black box.</h1>
-  <p class="lede">Your coding agent is one. Juggler opens it: open any step of any session and see exactly what the
-    model was sent and what came back — system prompt, tools, tokens, cache, timing. Branch, rewind, edit and undo any
-    of it. Claude Code, Codex, Copilot, Gemini and Ollama behind one interface, direct to your provider with nothing
-    in between.</p>
-  <p class="lede">Built by Julian Storer
-    (<a href="https://juce.com" target="_blank" rel="noopener">JUCE</a>,
-    <a href="https://www.tracktion.com" target="_blank" rel="noopener">Tracktion</a>,
-    <a href="https://cmajor.dev" target="_blank" rel="noopener">Cmajor</a>): a native Go server, conversations as CRDTs
-    synced live to every client, and no Electron in sight.</p>
-  <ul class="chips">
-    <li>Open source</li>
-    <li>Free</li>
-    <li>No account</li>
-    <li>Vendor-neutral</li>
-    <li>Direct to your provider</li>
-  </ul>
-  <div class="dl-cta" data-dl-app="desktop">
-    <a class="dl-btn" data-dl-primary href="https://github.com/juggler-ai/juggler/releases/latest" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v8.5m0 0L4.5 6.5M8 10l3.5-3.5M2.5 13h11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="dl-os" data-dl-label="Open it — download for %s">Open it — download</span></a>
-    <a class="dl-btn dl-btn-2" href="#remote">Run it on a server</a>
-    <p class="dl-os-list"><a href="https://github.com/juggler-ai/juggler" target="_blank" rel="noopener">or read the source</a></p>
+  <!-- The hero is split: the headline and the way to get it on the left, the
+       explanation beside it on the right with the tools as a ruled list. On a
+       narrow screen the two columns dissolve into one, in reading order. -->
+  <div class="hero">
+    <div class="hero-l">
+      <h1>A full set of visual dev tools, built around your agent.</h1>
+    <div class="dl-cta" data-dl-app="desktop">
+      <a class="dl-btn" data-dl-primary href="https://github.com/juggler-ai/juggler/releases/latest" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v8.5m0 0L4.5 6.5M8 10l3.5-3.5M2.5 13h11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="dl-os" data-dl-label="Download for %s">Download</span></a>
+      <a class="dl-btn dl-btn-2" href="#remote">Run it on a server</a>
+      <p class="dl-os-list"><a href="https://github.com/juggler-ai/juggler" target="_blank" rel="noopener">or read the source</a></p>
+    </div>
+      <p class="trust"><span>Open source core</span> <span class="sp">·</span> <span>No Juggler account</span> <span class="sp">·</span> <span>Bring your own model</span></p>
+    </div>
+    <div class="hero-r">
+      <p class="hero-strap">One consistent UI for everything, whether the project lives on your laptop or on a
+        remote server.</p>
+      <p class="hero-body">Most development environments put the agent beside the editor. Juggler puts the conversation in
+        the middle, with the tools you need integrated around it: a git client, a terminal, editor, file management and more. 
+        Every part of the harness, and every tool is an extension you can customise.</p>
+      <ul class="hero-tools">
+        <li>Git client</li>
+        <li>Terminal</li>
+        <li>Files</li>
+        <li>Previews</li>
+        <li>Quick edits</li>
+        <li>Your own custom tools</li>
+      </ul>
+    </div>
   </div>
-  <p class="platforms">macOS 14+ on Apple Silicon <span class="sp">·</span> Windows x64 <span class="sp">·</span> Linux x64 &amp; arm64
-    <span class="sp">·</span> headless on any Linux box</p>
+
+  <div class="section lead-shot">
+    <!-- HERO SHOT: demo/scripts/shots-hero.md (still "hero"). -->
+    <figure>
+      <image-slot id="hero-shot" class="shot shot-hero" src="assets/screenshot-hero.webp" fit="contain" shape="rect"
+        placeholder="Hero screenshot: the request, its diff and a test result"></image-slot>
+    </figure>
+    <p class="cap">The conversation, and the agent's change on the Pinboard beside it. <b>Every step still opens.</b></p>
+  </div>
 
   <div class="works">
     <p class="works-k"><a href="#providers">Works with</a></p>
@@ -92,90 +106,143 @@
     </ul>
   </div>
 
-  <div class="section lead-shot">
+  <div class="section" id="review">
+    <h2>Hand work back and forth</h2>
+    <p class="lede">Ask the agent for a change and it opens the diff beside the conversation. Comment on the lines you want
+      changed, and the comments go with your next message. Nobody has to describe which file, or where in it.</p>
+    <!-- REVIEW CLIP: demo/scripts/review.md. -->
+    <figure class="clip">
+      <video id="clip-review" class="shot clip-video" muted loop playsinline controls preload="none" poster="assets/clip-review.jpg" aria-label="The agent's change open beside the conversation; a comment on the new key and one on the new test wait as notes, go with the next message, and the agent acts on both"><source src="assets/clip-review.av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'><source src="assets/clip-review.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="assets/clip-review.vtt" default></video>
+      <div class="clip-progress" aria-hidden="true"><span></span></div>
+      <p class="clip-cap" aria-hidden="true"></p>
+    </figure>
+    <p class="lede">It works the other way too. The agent can pin a file it wants you to read, its plan, or a page it has
+      made, and it is there beside the conversation when you look up.</p>
+  </div>
+
+  <div class="section" id="tools">
+    <h2>Everything around the conversation</h2>
+    <p class="lede">Each tool is a tab on the Pinboard beside the conversation, working on the machine the code is on.
+      They are there because the work between you and the agent keeps needing them.</p>
+    <!-- TILE STILLS: one Pinboard still per tool, scripts tool-* in demo/
+         (scratch/site-shots.md). Light and dark mixed on purpose. -->
+    <ul class="points tiles">
+      <li>
+        <image-slot id="tile-git" class="shot tile-shot" src="assets/tile-git.webp" fit="cover" position="0 0" shape="rect"
+          placeholder="Git pin, History: the fix commit and its diff"></image-slot>
+        <h2>Git</h2>
+        <p>Review what the agent changed, down to individual lines. Stage, commit, branch, rebase and browse history
+          instead of switching to a git app. Leave comments for the agent to address.</p>
+      </li>
+      <li>
+        <image-slot id="tile-terminal" class="shot tile-shot" src="assets/tile-terminal.webp" fit="cover" position="0 0" shape="rect"
+          placeholder="Terminal pin: the suite run by hand"></image-slot>
+        <h2>Terminal</h2>
+        <p>Run a command yourself alongside the work you've asked the agent to do. On a remote machine, it's a shell on
+          that machine, without an SSH session.</p>
+      </li>
+      <li>
+        <image-slot id="tile-files" class="shot tile-shot" src="assets/tile-files.webp" fit="cover" position="0 0" shape="rect"
+          placeholder="Project files and a file pin, lines selected"></image-slot>
+        <h2>Files</h2>
+        <p>Look at what the agent just wrote without leaving the conversation. Select a few lines and put a file and
+          line reference into your next message.</p>
+      </li>
+      <li>
+        <image-slot id="tile-preview" class="shot tile-shot" src="assets/tile-preview.webp" fit="cover" position="0 0" shape="rect"
+          placeholder="The agent's HTML report, rendered"></image-slot>
+        <h2>Previews</h2>
+        <p>Ask the agent to build a page, draw a chart or write a report, and it can open the result for you to look
+          at: HTML as the rendered page, Markdown, PDFs, images and video in place.</p>
+      </li>
+      <li>
+        <image-slot id="tile-edit" class="shot tile-shot" src="assets/tile-edit.webp" fit="cover" position="0 0" shape="rect"
+          placeholder="The file editor mid-change"></image-slot>
+        <h2>Quick edits</h2>
+        <p>Sometimes it's quicker to change a line yourself than to explain what you want. Make the change and carry
+          on with the conversation.</p>
+      </li>
+      <li>
+        <image-slot id="tile-plan" class="shot tile-shot" src="assets/tile-plan.webp" fit="cover" position="0 0" shape="rect"
+          placeholder="The Plan pin, Todo and Tasks in the rail"></image-slot>
+        <h2>The rest of the job</h2>
+        <p>The plan, the todo list, running tasks and project memory are tabs too, and so is anything an extension
+          adds.</p>
+      </li>
+    </ul>
+    <p class="lede">You don't have to give anything up to try it. Open your existing project, choose your model, and
+      keep your editor for the jobs you'd rather do there.</p>
+    <p class="lede more-link"><a href="features.html#review">Everything on the Pinboard, one line each →</a></p>
+  </div>
+
+  <div class="section" id="remote">
+    <h2>The same window, wherever the project is</h2>
+    <p class="lede">Open a project on your laptop or one on a server, and the git client, the terminal, the files
+      and the previews look and work the same. Juggler runs on the machine with the code, and the window you use — the
+      desktop app or a browser — is the same window either way, with nothing to relearn and no second set of tools for
+      the remote case.</p>
+    <p class="lede"><b>Leave the work running, and take the session with you.</b> Run Juggler on your development machine. Start a task from your laptop, close the lid and check the
+      result on your phone. The conversation, your pinned files and the git history are all there.</p>
+    <p class="lede">The agent and the tools run where the code lives: the git client works on that machine's
+      repositories, the terminal is a shell on it, the files are its files. Only the window is local, on as many
+      devices at once as you like, and a turn already under way carries on with every client closed.</p>
+    <figure class="clip">
+      <video id="clip-clients" class="shot clip-video" muted loop playsinline controls preload="none" poster="assets/clip-clients.jpg" aria-label="The desktop waits for approval; Yes on a phone on the same session, and the desktop carries on"><source src="assets/clip-clients.av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'><source src="assets/clip-clients.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="assets/clip-clients.vtt" default></video>
+      <div class="clip-progress" aria-hidden="true"><span></span></div>
+      <p class="clip-cap" aria-hidden="true"></p>
+    </figure>
+    <figure>
+      <image-slot id="shot-remote" class="shot shot-hero" src="assets/screenshot-remote.webp" fit="contain" shape="rect"
+        placeholder="One session in two clients"></image-slot>
+    </figure>
+    <p class="cap">The desktop app on the agent's diff; a browser on the same session, on the terminal the tests ran in.
+      <b>Same pins, each client its own tab.</b></p>
+    <p class="lede">On one laptop, the desktop app runs it all locally, in the same window. Every build reaches a
+      session over your local network; the official binaries add Direct P2P and Cloudflare Tunnel, for reaching it from
+      anywhere.</p>
+  </div>
+
+  <div class="section" id="inspect">
+    <h2>See exactly what the agent did</h2>
+    <p class="lede">The more of the work goes through an agent, the more it matters that you can understand what it
+      did and decide what it does next. <b>Understand:</b> open any step of any session and see the exact request the
+      model was sent and what came back — system prompt, tools, tokens, cache, timing.</p>
     <figure class="clip">
       <video id="clip-inspect" class="shot clip-video" muted loop playsinline controls preload="none" poster="assets/clip-inspect.jpg" aria-label="Stepping through a finished fix item by item, ending on the model transaction behind the reply: the system prompt, messages, tool definitions, output and token use the model actually saw"><source src="assets/clip-inspect.av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'><source src="assets/clip-inspect.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="assets/clip-inspect.vtt" default></video>
       <div class="clip-progress" aria-hidden="true"><span></span></div>
       <p class="clip-cap" aria-hidden="true"></p>
     </figure>
-    <p class="cap">Every step of a finished fix, down to the request the model was sent. <b>Nothing in Juggler is sealed.</b></p>
-  </div>
-
-  <div class="section">
-    <h2>Your agent's conversation is a tree, not a log file.</h2>
-    <p class="lede">Branch at any point: send a tangent, a delegated task or a competing approach into a sub-thread, and
-      bring back only its result instead of pouring the whole excursion into your main context.</p>
+    <p class="lede"><b>Shape the next request:</b> a conversation is a tree, not a log file. Branch a tangent into a
+      sub-thread and bring back only its result; delete, rewind or fork any part of the history, and undo any of it.
+      What is left is exactly the context the next call gets.</p>
     <figure class="clip">
       <video id="clip-threads" class="shot clip-video" muted loop playsinline controls preload="none" poster="assets/clip-threads.jpg" aria-label="A question goes to an Explore thread, which reads the code and sends back its answer"><source src="assets/clip-threads.av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'><source src="assets/clip-threads.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="assets/clip-threads.vtt" default></video>
       <div class="clip-progress" aria-hidden="true"><span></span></div>
       <p class="clip-cap" aria-hidden="true"></p>
     </figure>
-  </div>
-
-  <div class="section">
-    <h2>Edit anything, undo any of it</h2>
-    <p class="lede">A box you can see into is only half of it; the context should be yours to change. Delete or rewind
-      any part of the history, fork a new conversation from any point, expand a thread back into its parent — and undo
-      any of it.</p>
     <figure class="clip">
       <video id="clip-history" class="shot clip-video" muted loop playsinline controls preload="none" poster="assets/clip-history.jpg" aria-label="A tangent deleted from the conversation, then brought back with Command-Z"><source src="assets/clip-history.av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'><source src="assets/clip-history.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="assets/clip-history.vtt" default></video>
       <div class="clip-progress" aria-hidden="true"><span></span></div>
       <p class="clip-cap" aria-hidden="true"></p>
     </figure>
-  </div>
-
-  <div class="section">
-    <ul class="points">
-      <li>
-        <h2>A desktop interface for long sessions</h2>
-        <p>Using a coding agent means reading and editing substantial amounts of text. Juggler gives that work a proper
-          interface: Miller-column navigation and focused views, built for long sessions.</p>
-      </li>
-      <li>
-        <h2>Branching is recursive</h2>
-        <p>A sub-thread can have sub-threads. Explore a tangent or a competing approach as deep as it needs to go.</p>
-      </li>
-      <li>
-        <h2>Everything important is inspectable</h2>
-        <p>Open tool arguments, approvals and results in their own views. Open any model transaction: system prompt,
-          messages, tool definitions, output, token use, timing, stop reason.</p>
-      </li>
-    </ul>
-  </div>
-
-  <div class="section">
-    <h2>You decide what runs</h2>
-    <p class="lede">A command is judged piece by piece, and only the parts that can change something ask first. A Yes can
-      save a rule as narrow as the command itself, and every rule is listed where it can be edited or removed.</p>
+    <p class="lede"><b>Control execution:</b> a command is judged piece by piece, and only the parts that can change
+      something ask first. A Yes can save a rule as narrow as the command itself, and every rule is listed where it can
+      be edited or removed.</p>
     <figure class="clip">
       <video id="clip-approvals" class="shot clip-video" muted loop playsinline controls preload="none" poster="assets/clip-approvals.jpg" aria-label="A chained command needs approval only for npm test; a saved rule lets the rerun through"><source src="assets/clip-approvals.av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'><source src="assets/clip-approvals.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="assets/clip-approvals.vtt" default></video>
       <div class="clip-progress" aria-hidden="true"><span></span></div>
       <p class="clip-cap" aria-hidden="true"></p>
     </figure>
-  </div>
-
-  <div class="section" id="git">
-    <h2>A full git client, beside the agent</h2>
-    <p class="lede">The Git pin does what you would otherwise switch to a git app for: stage whole files or single
-      lines, commit, branch, merge, rebase, cherry-pick, stash, reword and squash, fetch, pull and push, with the
-      history drawn as a graph. Because it sits beside the conversation, a review goes straight back to the agent:
-      comment on the lines of its diff, and the comments become its next prompt.</p>
-    <p class="lede">Connected to Juggler on a dev box or server, it is a git client for that machine — from the app, a
-      browser or a phone.</p>
-    <figure class="clip">
-      <video id="clip-git" class="shot clip-video" muted loop playsinline controls preload="none" poster="assets/clip-git.jpg" aria-label="The Git pin opens on the agent's change; a comment on one line of the diff is pasted into the prompt, the agent acts on it, and the fix is staged and committed"><source src="assets/clip-git.av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'><source src="assets/clip-git.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="assets/clip-git.vtt" default></video>
-      <div class="clip-progress" aria-hidden="true"><span></span></div>
-      <p class="clip-cap" aria-hidden="true"></p>
-    </figure>
-    <p class="lede">It is also an extension: a Pinboard tab from the bundled Juggler Core, written against the public
-      SDK yours would use. <a href="extensions.html">What an extension can be →</a></p>
+    <p class="lede more-link"><a href="features.html#under-the-hood">Under the hood: the state machine, live sync,
+      sessions that survive quits, and context limits →</a></p>
   </div>
 
   <div class="section">
     <h2>Several agents at once</h2>
     <p class="lede">An agent can hand work to new conversations, which run side by side while you watch the one you
       choose. To keep them from treading on each other, each can work in its own workspace — a git worktree on another
-      branch, a throwaway scratch copy, or one folder of a monorepo.</p>
+      branch, a throwaway scratch copy, or one folder of a monorepo — with the Git pin and the files following it
+      there.</p>
     <figure class="clip">
       <video id="clip-handoff" class="shot clip-video" muted loop playsinline controls preload="none" poster="assets/clip-handoff.jpg" aria-label="The agent hands two tasks to new conversations; Command-J goes to the one waiting for approval"><source src="assets/clip-handoff.av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'><source src="assets/clip-handoff.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="assets/clip-handoff.vtt" default></video>
       <div class="clip-progress" aria-hidden="true"><span></span></div>
@@ -189,24 +256,51 @@
     <p class="lede"><a href="workspaces.html">How workspaces work →</a></p>
   </div>
 
-  <div class="section" id="remote">
-    <h2>One session, every screen</h2>
-    <p class="lede">Launch the desktop app and everything runs locally. When the project lives on a dev box or server,
-      run Juggler there instead: the session lives with the code, and every connected client — app, browser, phone —
-      stays in sync.</p>
+  <div class="section" id="extend">
+    <h2>Missing a tool? It's a Pinboard tab.</h2>
+    <p class="lede">The git client is an extension: a Pinboard tab from the bundled Juggler Core, written against the
+      public SDK yours would use. So is every tool the agent calls — even read, write and bash. There is no privileged
+      inner tier.</p>
     <figure class="clip">
-      <video id="clip-clients" class="shot clip-video" muted loop playsinline controls preload="none" poster="assets/clip-clients.jpg" aria-label="The desktop waits for approval; Yes on a phone on the same session, and the desktop carries on"><source src="assets/clip-clients.av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'><source src="assets/clip-clients.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="assets/clip-clients.vtt" default></video>
+      <video id="clip-custom-pin" class="shot clip-video" muted loop playsinline controls preload="none" poster="assets/clip-custom-pin.jpg" aria-label="Asked for a tab listing the project's refunds, the agent writes a small extension; the new Refunds tab opens on the Pinboard beside Git"><source src="assets/clip-custom-pin.av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'><source src="assets/clip-custom-pin.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="assets/clip-custom-pin.vtt" default></video>
       <div class="clip-progress" aria-hidden="true"><span></span></div>
       <p class="clip-cap" aria-hidden="true"></p>
     </figure>
-    <p class="lede">Every build reaches a session over your local network. The official binaries add Direct P2P and
-      Cloudflare Tunnel, for reaching it from anywhere.</p>
+    <pre class="codeblock caps-code"><code><span class="c">// A tool the model can call: a JSON schema in, an approval gate if</span>
+<span class="c">// it's destructive, a structured result out.</span>
+import <span class="n">ContextItem</span> from <span class="s">'juggler/context-item'</span>;
+
+<span class="c">// The policy of the agentic loop: which tools exist this turn, what</span>
+<span class="c">// gets auto-approved, what guidance the model is given.</span>
+import <span class="n">Strategy</span> from <span class="s">'juggler/strategy-type'</span>;
+
+<span class="c">// A slash command — no LLM, no approval, the simplest capability.</span>
+import <span class="n">Command</span> from <span class="s">'juggler/command-type'</span>;
+
+<span class="c">// An environment for a conversation's tools to run in. The built-in</span>
+<span class="c">// git-worktree, scratch-copy and project-folder providers are three;</span>
+<span class="c">// an ssh host or a container could be a fourth.</span>
+import <span class="n">WorkspaceProvider</span> from <span class="s">'juggler/workspace-provider'</span>;
+
+<span class="c">// Owns a file type end to end: how it renders for you, and what the</span>
+<span class="c">// model sees of it — two different jobs, in two different places.</span>
+import <span class="n">FileViewer</span> from <span class="s">'juggler/file-viewer'</span>;
+
+<span class="c">// An ambient tile in the sidebar, alongside Tips and Git status.</span>
+import <span class="n">InfoCard</span> from <span class="s">'juggler/info-card-type'</span>;
+
+<span class="c">// A view the user pins beside the conversation — a file, the plan,</span>
+<span class="c">// or the whole git client above.</span>
+import <span class="n">PinboardItem</span> from <span class="s">'juggler/pinboard-item-type'</span>;</code></pre>
+    <p class="lede">Those imports are real. <a href="extensions.html">Writing an extension</a> starts with a single
+      scaffold command.</p>
   </div>
 
   <div class="section" id="providers">
-    <h2>Any provider, and nothing in between</h2>
-    <p class="lede">Bring a subscription you already pay for, an API key, or a model running on your own machine. Juggler
-      sells no tokens, so it has no stake in which you pick — switch provider, model or thinking level mid-conversation.</p>
+    <h2>Your choice of model</h2>
+    <p class="lede">Bring a subscription you already pay for, an API key, or a model running on your own machine. The
+      core is open source, there is no Juggler account, and Juggler sells no tokens, so it has no stake in which you
+      pick — switch provider, model or thinking level mid-conversation.</p>
     <ol class="flow" aria-label="Where a request goes">
       <li><span class="k">You</span>A prompt, in Juggler</li>
       <li><span class="k">Your machine</span>Juggler builds the request</li>
@@ -259,97 +353,18 @@
   </div>
 
   <div class="section">
-    <h2>Everything is an extension</h2>
-    <p class="lede">Juggler is assembled from a small set of abstractions, and every one of them is a capability an
-      extension can supply — even read, write and bash go through the public SDK. There is no privileged inner
-      tier.</p>
-    <figure class="clip">
-      <video id="clip-extensions" class="shot clip-video" muted loop playsinline controls preload="none" poster="assets/clip-extensions.jpg" aria-label="Juggler Core in Settings, Extensions; switching off Execute Command takes bash out of the tool list"><source src="assets/clip-extensions.av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'><source src="assets/clip-extensions.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="assets/clip-extensions.vtt" default></video>
-      <div class="clip-progress" aria-hidden="true"><span></span></div>
-      <p class="clip-cap" aria-hidden="true"></p>
-    </figure>
-    <pre class="codeblock caps-code"><code><span class="c">// A tool the model can call: a JSON schema in, an approval gate if</span>
-<span class="c">// it's destructive, a structured result out.</span>
-import <span class="n">ContextItem</span> from <span class="s">'juggler/context-item'</span>;
-
-<span class="c">// The policy of the agentic loop: which tools exist this turn, what</span>
-<span class="c">// gets auto-approved, what guidance the model is given.</span>
-import <span class="n">Strategy</span> from <span class="s">'juggler/strategy-type'</span>;
-
-<span class="c">// A slash command — no LLM, no approval, the simplest capability.</span>
-import <span class="n">Command</span> from <span class="s">'juggler/command-type'</span>;
-
-<span class="c">// An environment for a conversation's tools to run in. The built-in</span>
-<span class="c">// git-worktree, scratch-copy and project-folder providers are three;</span>
-<span class="c">// an ssh host or a container could be a fourth.</span>
-import <span class="n">WorkspaceProvider</span> from <span class="s">'juggler/workspace-provider'</span>;
-
-<span class="c">// Owns a file type end to end: how it renders for you, and what the</span>
-<span class="c">// model sees of it — two different jobs, in two different places.</span>
-import <span class="n">FileViewer</span> from <span class="s">'juggler/file-viewer'</span>;
-
-<span class="c">// An ambient tile in the sidebar, alongside Tips and Git status.</span>
-import <span class="n">InfoCard</span> from <span class="s">'juggler/info-card-type'</span>;
-
-<span class="c">// A view the user pins beside the conversation — a file, the plan,</span>
-<span class="c">// or the whole git client above.</span>
-import <span class="n">PinboardItem</span> from <span class="s">'juggler/pinboard-item-type'</span>;</code></pre>
-    <p class="lede">Those imports are real. <a href="extensions.html">Writing an extension</a> starts with a single
-      scaffold command.</p>
-  </div>
-
-  <div class="section">
-    <h2>Under the hood</h2>
-    <ul class="points">
-      <li>
-        <h2>A native app and a matching server</h2>
-        <p>The backend is Go; the interface is type-checked JavaScript served directly, with no frontend compilation step.
-          Conversations are Yjs documents, so every connected client converges on the same live state.</p>
-      </li>
-      <li>
-        <h2>A state machine, not a while-loop</h2>
-        <p>The turn cycle — model, tools, approval, next call — advances by named state transitions in the conversation
-          document, not by a loop holding it all in memory. An approval is a state rather than a blocked process, so a
-          turn can be interrupted anywhere and carry on later as if nothing had happened.</p>
-      </li>
-    </ul>
-  </div>
-
-  <div class="section">
-    <ul class="points">
-      <li>
-        <h2>Sessions survive quits and reconnects</h2>
-        <p>A session lives on disk, not just in memory. Quit, relaunch or lose the connection and the conversation is still
-          there, including an agent waiting for you to approve its next step.</p>
-      </li>
-      <li>
-        <h2>Context limits are handled before they become your problem</h2>
-        <p>Juggler sizes the complete request before each call, leaves room for the answer, and compacts older history when
-          a conversation outgrows the model's window.</p>
-      </li>
-      <li>
-        <h2>MCP tools, fully inspectable</h2>
-        <p>Connect a local or remote MCP server and follow the whole handoff: schema, generated arguments, approval, result.
-          Check server status and logs, filter individual tools, and see what a past model turn actually received.</p>
-      </li>
-      <li>
-        <h2>AGPLv3 application, permissive extension SDK</h2>
-        <p>The application is AGPLv3; the extension SDK and bundled extensions are Apache-2.0, so extensions can remain
-          closed source. A build from
-          <a href="https://github.com/juggler-ai/juggler" target="_blank" rel="noopener">source</a> supports local and LAN
-          access; the official binaries add WAN modes — see
-          <a href="https://github.com/juggler-ai/juggler/blob/main/LICENSING.md" target="_blank" rel="noopener">LICENSING.md</a>
-          for the boundary.</p>
-      </li>
-    </ul>
-    <p class="lede more-link"><a href="features.html">Everything else it does, one line each →</a></p>
-  </div>
-
-  <div class="section">
     <h2>Who's building this?</h2>
-    <p class="lede">I'm Julian Storer. I've been building tools for developers and musicians since the 1990s, and these
-      days most of my own work happens through a coding agent. Juggler exists because I wanted that tool to be worth
-      living in. And somehow I seem to have ended up writing it myself...</p>
+    <p class="lede">I'm Julian Storer
+      (<a href="https://juce.com" target="_blank" rel="noopener">JUCE</a>,
+      <a href="https://www.tracktion.com" target="_blank" rel="noopener">Tracktion</a>,
+      <a href="https://cmajor.dev" target="_blank" rel="noopener">Cmajor</a>). I've been building tools for developers
+      and musicians since the 1990s, and these days most of my own work happens through a coding agent. Juggler exists
+      because I wanted that tool to be worth living in. And somehow I seem to have ended up writing it myself...</p>
+    <!-- FOUNDER TESTIMONY (needs Julian): a first-person account, with a real
+         example, of which apps gradually stopped getting opened and why. One
+         short paragraph here, replacing nothing above. -->
+    <p class="lede">Under it: a native Go server, conversations as CRDTs synced live to every client, and no Electron in
+      sight.</p>
   </div>
 
   <div class="section">
@@ -365,10 +380,12 @@ import <span class="n">PinboardItem</span> from <span class="s">'juggler/pinboar
     <div class="faq">
       <details>
         <summary>What is Juggler, in one paragraph?</summary>
-        <p>A coding agent with a proper desktop interface. It reads, edits and runs things in your project like any other
-          agent, but every step of a session is something you can open, inspect, branch from, edit or undo — down to the
-          exact request the model was sent. It runs on your machine (or your server) and talks to whichever model provider
-          you choose.</p>
+        <p>A development environment built around a coding agent. The conversation sits in the middle; a git client, a
+          terminal, your files, previews and quick edits sit beside it on the Pinboard, for you and the agent to pass
+          work back and forth. Every step of a session is something you can open, inspect, branch from, edit or undo —
+          down to the exact request the model was sent. The tools run on the machine where the code lives, which can be
+          your own or a remote one, and you use them from a desktop app or a browser on yours. It talks to whichever model
+          provider you choose.</p>
       </details>
       <details>
         <summary>Is it free? What's the difference between the download and building from source?</summary>
@@ -389,7 +406,7 @@ import <span class="n">PinboardItem</span> from <span class="s">'juggler/pinboar
       <details>
         <summary>Does my code go anywhere?</summary>
         <p>Only to the model provider you pick for a request, directly from your machine — there's no Juggler server in
-          the path and no cloud index of your repository. Conversations and API keys are files on your own disk. Beyond
+          the path and no cloud index of your project. Conversations and API keys are files on your own disk. Beyond
           that, Juggler reaches the network when you ask it to (web fetch and search), when you turn on Direct P2P remote
           access (a rendezvous service introduces your devices to each other), and to check for new versions —
           Settings → Updates says exactly what that check sends.</p>
@@ -402,11 +419,12 @@ import <span class="n">PinboardItem</span> from <span class="s">'juggler/pinboar
           display at all. On a Mac: <code>brew install --cask juggler-ai/tap/juggler</code>.</p>
       </details>
       <details>
-        <summary>How is it different from Claude Code, Codex CLI or Cursor?</summary>
-        <p>Claude Code and Codex are terminal agents; Juggler can use either of them as its model provider and gives the
-          session a graphical, navigable shape — a tree you can branch, inspect and edit, rather than a scrolling
-          transcript. Cursor is an editor with an agent in it; Juggler is an agent with no editor, built to sit beside
-          the one you already use. And it isn't tied to any one vendor's models.</p>
+        <summary>How is it different from a terminal agent, or an editor with an agent in it?</summary>
+        <p>A terminal agent gives you a scrolling transcript. Juggler can use Claude Code or Codex as its model provider
+          and gives the session a navigable shape: a tree you can branch, inspect and edit. An editor with an agent in it
+          is organised around the editor. Juggler is organised around the conversation, with quick edits for the line
+          you'd rather change yourself, and your editor is still there for the jobs you prefer to do in it. And it isn't
+          tied to any one vendor's models.</p>
       </details>
       <details>
         <summary>Can I run it on a server and use it from my phone?</summary>
@@ -463,7 +481,7 @@ import <span class="n">PinboardItem</span> from <span class="s">'juggler/pinboar
       </div>
       <div class="card">
         <p class="k">For long-lived &amp; remote sessions</p>
-        <h2>The terminal server</h2>
+        <h2>The headless server</h2>
         <p>Run the headless <code>juggler</code> binary where your code lives, then attach from a browser or the desktop app.</p>
       </div>
     </div>
@@ -477,6 +495,8 @@ import <span class="n">PinboardItem</span> from <span class="s">'juggler/pinboar
         <a data-dl-os="linux" href="https://github.com/juggler-ai/juggler/releases/latest" target="_blank" rel="noopener">Linux</a>
       </p>
     </div>
+    <p class="platforms">macOS 14+ on Apple Silicon <span class="sp">·</span> Windows x64 <span class="sp">·</span> Linux x64 &amp; arm64
+      <span class="sp">·</span> headless on any Linux box</p>
     <p class="dl-brew">Or on a Mac, with Homebrew: <code data-copy>brew install --cask juggler-ai/tap/juggler</code></p>
     <p class="get-note">Free to download. Open source. No Juggler account. No Electron.</p>
   </div>

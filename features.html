@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Everything Juggler does, one line each</title>
-<meta name="description" content="Every feature of Juggler, the coding agent you can see inside, one line each: inspection, branching and undo, approvals, seventeen model providers, MCP, workspaces, remote clients, extensions and more." />
+<meta name="description" content="Every feature of Juggler, the development environment built around the coding agent, one line each: the Pinboard's git client, terminal, files and previews, inspection, branching and undo, approvals, seventeen model providers, MCP, workspaces, remote clients, extensions, and what's under the hood." />
 <link rel="canonical" href="https://juggler.studio/features.html" />
 
 <!-- Icons -->
@@ -15,7 +15,7 @@
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="Juggler" />
 <meta property="og:title" content="Everything Juggler does, one line each" />
-<meta property="og:description" content="Every feature of Juggler, the coding agent you can see inside, one line each." />
+<meta property="og:description" content="Every feature of Juggler, the development environment built around the coding agent, one line each." />
 <meta property="og:url" content="https://juggler.studio/features.html" />
 <meta property="og:image" content="https://juggler.studio/assets/og-image.png" />
 <meta property="og:image:width" content="1200" />
@@ -24,7 +24,7 @@
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Everything Juggler does, one line each" />
-<meta name="twitter:description" content="Every feature of Juggler, the coding agent you can see inside, one line each." />
+<meta name="twitter:description" content="Every feature of Juggler, the development environment built around the coding agent, one line each." />
 <meta name="twitter:image" content="https://juggler.studio/assets/og-image.png" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -72,6 +72,7 @@
     <a href="#interface">Interface</a>
     <a href="#install">Install &amp; run</a>
     <a href="#data">Your data</a>
+    <a href="#under-the-hood">Under the hood</a>
   </nav>
 
   <div class="section" id="inspect">
@@ -252,8 +253,9 @@
   <div class="section" id="review">
     <h2>Pinboard and code review</h2>
     <ul class="feats">
-      <li>A Pinboard beside the conversation, toggled with <kbd>⌥⌘P</kbd>.</li>
-      <li>Pin a live file, the project tree, Git, the plan, the todo list, project memory or running tasks.</li>
+      <li>A Pinboard beside the conversation, toggled with <kbd>⌘P</kbd>.</li>
+      <li>Pin a live file, the project tree, Git, a terminal, the plan, the todo list, project memory or running tasks.</li>
+      <li>The Terminal pin: shells on the Pinboard that keep their history across restarts.</li>
       <li>The agent can pin things for you to look at, or a page it has made.</li>
       <li>Pop a pinboard out into its own window or browser tab.</li>
       <li>Review uncommitted, staged, unstaged, branch or last-commit changes — or any <code>git diff</code> range.</li>
@@ -372,7 +374,48 @@
       <li>API keys live in one owner-only file in <code>~/.juggler</code>.</li>
       <li><code>~/.juggler</code> is plain files: copy it to a new machine and you're set up.</li>
       <li>A locked or interrupted session is recovered, not lost.</li>
-      <li>The whole app is open source, so none of this has to be taken on trust.</li>
+      <li>The core is open source, so none of this has to be taken on trust.</li>
+    </ul>
+  </div>
+
+  <div class="section" id="under-the-hood">
+    <h2>Under the hood</h2>
+    <ul class="points">
+      <li>
+        <h2>A native app and a matching server</h2>
+        <p>The backend is Go; the interface is type-checked JavaScript served directly, with no frontend compilation step.
+          Conversations are Yjs documents, so every connected client converges on the same live state.</p>
+      </li>
+      <li>
+        <h2>A state machine, not a while-loop</h2>
+        <p>The turn cycle — model, tools, approval, next call — advances by named state transitions in the conversation
+          document, not by a loop holding it all in memory. An approval is a state rather than a blocked process, so a
+          turn can be interrupted anywhere and carry on later as if nothing had happened.</p>
+      </li>
+      <li>
+        <h2>Sessions survive quits and reconnects</h2>
+        <p>A session lives on disk, not just in memory. Quit, relaunch or lose the connection and the conversation is still
+          there, including an agent waiting for you to approve its next step.</p>
+      </li>
+      <li>
+        <h2>Context limits are handled before they become your problem</h2>
+        <p>Juggler sizes the complete request before each call, leaves room for the answer, and compacts older history when
+          a conversation outgrows the model's window.</p>
+      </li>
+      <li>
+        <h2>MCP tools, fully inspectable</h2>
+        <p>Connect a local or remote MCP server and follow the whole handoff: schema, generated arguments, approval, result.
+          Check server status and logs, filter individual tools, and see what a past model turn actually received.</p>
+      </li>
+      <li>
+        <h2>AGPLv3 application, permissive extension SDK</h2>
+        <p>The application is AGPLv3; the extension SDK and bundled extensions are Apache-2.0, so extensions can remain
+          closed source. A build from
+          <a href="https://github.com/juggler-ai/juggler" target="_blank" rel="noopener">source</a> supports local and LAN
+          access; the official binaries add WAN modes — see
+          <a href="https://github.com/juggler-ai/juggler/blob/main/LICENSING.md" target="_blank" rel="noopener">LICENSING.md</a>
+          for the boundary.</p>
+      </li>
     </ul>
   </div>
 
