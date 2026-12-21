@@ -93,36 +93,35 @@ main > .lede{font-size:1.1875rem;}
  .lede .q{color:var(--ink);font-family:var(--mono);font-size:.9375rem;}
  .lede a .di{width:1.1rem;height:1.1rem;vertical-align:-.165rem;margin-right:.275rem;fill:currentColor;}
 
-/* The hero, split: the headline and the way to get it own the left column at
-   a size up from every other h1; the right column explains it, its strapline
-   in ink, then the paragraph, then the tools as a ruled list — a spec, not a
-   row of badges. It starts at the page's edge rather than the text column,
-   because nothing in it is a numbered section. Under 52rem the columns
-   dissolve (display: contents) and the pieces stack in reading order. */
-.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:3.5rem;align-items:start;}
-.hero h1{font-size:3.625rem;line-height:1.03;letter-spacing:-.09rem;margin:0;max-width:none;}
-.hero .dl-cta{margin-top:1.75rem;}
-.hero-strap{margin:0 0 1rem;font-size:1.3125rem;line-height:1.4;color:var(--ink);text-wrap:pretty;}
-.hero-body{margin:0 0 1.5rem;font-size:1rem;line-height:1.55;color:var(--ink-2);}
-.hero-tools{margin:0;padding:0;list-style:none;border-top:.0625rem solid var(--ink);
-  font-size:1rem;font-weight:500;color:var(--ink);}
-.hero-tools li{padding:.4375rem 0;border-bottom:.0625rem solid var(--rule);}
-.hero-tools li::before{content:'+';color:var(--accent);margin-right:.625rem;}
+/* Homepage: state the two design decisions, then show the workspace. */
+.home-page .topbar{margin-bottom:2.75rem;}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.5rem 3rem;align-items:end;}
+.eyebrow{margin:0 0 .625rem;color:var(--accent);font-family:var(--mono);font-size:.6875rem;
+  font-weight:500;letter-spacing:.065rem;text-transform:uppercase;}
+.eyebrow a{color:inherit;text-decoration-color:var(--rule);}
+.hero h1{max-width:none;margin:0;font-size:4rem;line-height:1.02;letter-spacing:-.13rem;text-wrap:initial;}
+.hero-strap{margin:0 0 .5rem;font-size:1.5rem;line-height:1.2;font-weight:600;letter-spacing:-.025rem;}
+.hero-body{margin:0;font-size:1.0625rem;line-height:1.5;color:var(--ink-2);}
+.hero-actions{grid-column:1 / -1;}
+.hero .dl-cta{gap:.625rem;margin:0;}
+.hero .dl-btn{min-height:2.625rem;}
+.hero-proof{margin-top:1.75rem;border:.0625rem solid var(--rule);border-top-color:var(--ink);background:var(--paper-2);}
+.session-map{display:grid;grid-template-columns:1fr 1fr;border-bottom:.0625rem solid var(--rule);background:var(--paper);}
+.session-map p{margin:0;padding:.625rem 1rem;font-size:.9375rem;font-weight:600;line-height:1.3;}
+.session-map p + p{border-left:.0625rem solid var(--rule);}
+.session-map .eyebrow{display:block;margin-bottom:.25rem;}
+.hero-proof img{width:100%;padding:.5rem .5rem 0;object-fit:contain;}
+.hero-proof figcaption{padding:0 1rem .875rem;color:var(--ink-2);font-size:.875rem;line-height:1.45;}
 
-@media (max-width:66rem){
-  .hero{gap:2.5rem;}
-  .hero h1{font-size:3.25rem;letter-spacing:-.075rem;}
+@media (max-width:62rem){
+  .hero{column-gap:2rem;}
+  .hero h1{font-size:3.375rem;letter-spacing:-.09rem;}
 }
 
-@media (max-width:52rem){
-  .hero{display:flex;flex-direction:column;gap:0;}
-  .hero-l,.hero-r{display:contents;}
-  .hero h1{order:0;margin-bottom:1.25rem;}
-  .hero-strap{order:1;}
-  .hero-body{order:2;}
-  .hero-tools{order:3;align-self:stretch;}
-  .hero .dl-cta{order:4;}
-  .hero .trust{order:5;}
+@media (max-width:45rem){
+  .hero{grid-template-columns:1fr;gap:1.125rem;}
+  .hero h1{max-width:29rem;}
+  .hero-r{max-width:31rem;}
 }
 
 kbd{display:inline-block;font-family:var(--mono);font-size:.8125rem;line-height:1.3;color:var(--ink);
@@ -204,6 +203,37 @@ video.shot{object-fit:contain;}
   .section.downloads{display:block;}
   main > h1,main > .lede,main > .dl-cta,main > .trust,main > .platforms,main > .works,main > .feat-index{
     margin-left:calc(var(--margin-col) + 2rem);}
+}
+
+/* The homepage gives each recording a job. Native controls keep the demos
+   still until the reader asks to play, and make captions available in place. */
+.demo{margin-top:1.5rem;}
+.demo video{display:block;width:100%;height:auto;object-fit:contain;}
+.session-demo{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:1.5rem;margin-top:1.5rem;
+  align-items:start;}
+.session-demo .demo{margin:0;}
+.session-note{border-left:.125rem solid var(--accent);padding-left:1.125rem;}
+.session-note h3,.workflow h3,.links-grid h3{margin:0 0 .375rem;font-size:1.125rem;line-height:1.25;}
+.session-note p:not(.eyebrow),.workflow p,.links-grid p{margin:0 0 .625rem;color:var(--ink-2);font-size:.9375rem;line-height:1.5;}
+.session-note a,.links-grid a{font-size:.875rem;font-weight:500;}
+.workflow,.links-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:1.5rem 0 0;padding:0;
+  list-style:none;border-top:.0625rem solid var(--ink);border-bottom:.0625rem solid var(--rule);}
+.workflow{counter-reset:step;}
+.workflow li,.links-grid > div{padding:1rem;}
+.workflow li + li,.links-grid > div + div{border-left:.0625rem solid var(--rule);}
+.workflow li{counter-increment:step;}
+.workflow li::before{content:counter(step,decimal-leading-zero);display:block;margin-bottom:.5rem;
+  color:var(--accent);font-family:var(--mono);font-size:.75rem;}
+.preview-note{font-size:.875rem;}
+
+@media (min-width:52rem){
+  .section > .session-demo,.section > .workflow,.section > .links-grid{grid-column:1 / -1;}
+}
+
+@media (max-width:45rem){
+  .session-demo,.workflow,.links-grid{grid-template-columns:1fr;}
+  .workflow li,.links-grid > div{padding:.875rem 0;}
+  .workflow li + li,.links-grid > div + div{border-left:0;border-top:.0625rem solid var(--rule);}
 }
 
 /* Click-to-zoom (lightbox). main.js tags every clickable shot .shot-zoom and
@@ -317,13 +347,17 @@ video.shot{object-fit:contain;}
 /* get / install */
 /* the panel's own heavy top edge heads the pair, so the cards carry no rule of
    their own — just a hairline between them */
-.get{display:grid;grid-template-columns:1fr 1fr;gap:2.75rem;}
+.get{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.75rem;}
+.get .card{min-width:0;}
 .get .card + .card{margin-left:-1.375rem;padding-left:1.375rem;border-left:.0625rem solid var(--rule);}
 .get .k{font-size:.6875rem;font-weight:600;letter-spacing:.08rem;text-transform:uppercase;
   color:var(--accent);margin:0 0 .75rem;}
 .get h2{font-weight:600;font-size:1.375rem;letter-spacing:-.02rem;margin:0 0 .625rem;}
-.get p{margin:0 0 1.25rem;color:var(--ink-2);font-size:.9375rem;line-height:1.56;}
-.get p code{font-family:var(--mono);font-size:.8125rem;background:var(--paper-2);padding:.0625rem .3125rem;
+.get p:not(.eyebrow),.get ol{margin:0 0 1rem;color:var(--ink-2);font-size:.9375rem;line-height:1.56;}
+.get ol{padding-left:1.25rem;}
+.get ol code{white-space:nowrap;}
+.get li + li{margin-top:.5rem;}
+.get code{font-family:var(--mono);font-size:.8125rem;background:var(--paper-2);padding:.0625rem .3125rem;
   border:.0625rem solid var(--rule);border-radius:.125rem;}
 .get .sub{display:block;margin-top:.8125rem;font-size:.78125rem;color:var(--ink-3);}
 .get .ilink{display:inline-block;font-size:.9375rem;font-weight:500;color:var(--ink);text-decoration-color:var(--rule);}
@@ -336,7 +370,11 @@ video.shot{object-fit:contain;}
   border:.0625rem solid var(--rule);border-top:.1875rem solid var(--ink);border-radius:0;}
 .dl-cta{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;margin-top:1.875rem;}
 /* inline code chips sit on the panel's tint, so step back to the page colour */
-.downloads .get p code{background:var(--paper);}
+.downloads .get code{background:var(--paper);}
+.home-page .downloads{margin-top:4rem;}
+.home-page .downloads .dl-cta{margin-top:1.125rem;gap:.75rem;}
+.home-page .downloads .dl-os-list{margin:0;}
+.home-page .downloads .dl-brew{margin:1.125rem 0 0;}
 .downloads .dl-btn{font-size:.9375rem;padding:.6875rem 1.25rem;flex:0 0 auto;}
 .downloads .get-note{margin:.9375rem 0 0;}
 .dl-os-list{display:flex;align-items:center;gap:.625rem;margin:0;
@@ -400,10 +438,14 @@ video.shot{object-fit:contain;}
   .flow li + li{border-top:.0625rem solid var(--rule);}
   .flow li + li::before{content:'↓';left:auto;right:0;}
   .points li,.points li:nth-child(2n){padding:1rem 0 1.125rem;border-left:0;}
-  .two,.get{grid-template-columns:1fr;gap:1.75rem;}
+  .two,.get{grid-template-columns:minmax(0,1fr);gap:1.75rem;}
   .get .card + .card{margin-left:0;padding:1.5rem 0 0;border-left:0;border-top:.0625rem solid var(--rule);}
-  .hero h1{font-size:2.25rem;letter-spacing:-.045rem;}
-  .hero-strap{font-size:1.1875rem;}
+  .home-page .topbar{gap:.75rem;margin-bottom:1.75rem;}
+  .home-page .topbar-right{gap:.5rem 1rem;}
+  .home-page .topnav{gap:1rem;}
+  .hero h1{font-size:2.5rem;letter-spacing:-.075rem;}
+  .hero-strap{font-size:1.25rem;}
+  .session-map p{padding:.625rem;}
   .downloads{padding:1.5rem 1.25rem 1.375rem;}
   .foot .copy-r{margin-left:0;width:100%;margin-top:.25rem;}
   .clip-cap{font-size:.9375rem;}
