@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Soundscapes: hear your agents work · Juggler</title>
+<meta name="description" content="Juggler can play what your coding agents are doing as quiet ambient sound, with a distinct call when one needs you. Listen to the built-in soundscapes, and send sounds of your own." />
+<link rel="canonical" href="https://juggler.studio/soundscapes.html" />
+
+<!-- Icons -->
+<link rel="icon" href="assets/flat-logo.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/flat-logo.svg" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Juggler" />
+<meta property="og:title" content="Soundscapes: hear your agents work" />
+<meta property="og:description" content="Quiet ambient sound that follows what your coding agents are doing, with a distinct call when one needs you. Listen, then send sounds of your own." />
+<meta property="og:url" content="https://juggler.studio/soundscapes.html" />
+<meta property="og:image" content="https://juggler.studio/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Soundscapes: hear your agents work" />
+<meta name="twitter:description" content="Quiet ambient sound that follows what your coding agents are doing, with a distinct call when one needs you. Listen, then send sounds of your own." />
+<meta name="twitter:image" content="https://juggler.studio/assets/og-image.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="page">
+
+  <header class="topbar">
+    <a href="./"><img class="wm" src="assets/juggler-wordmark.svg" alt="Juggler"></a>
+    <div class="topbar-right">
+      <nav class="topnav" aria-label="Site">
+        <a class="gh-top" href="features.html">Features</a>
+        <a class="gh-top" href="./#faq">FAQ</a>
+      </nav>
+      <a class="gh-top" href="https://github.com/juggler-ai/juggler" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a>
+    </div>
+  </header>
+
+  <main>
+
+  <h1>Hear your agents work.</h1>
+  <p class="lede">Juggler runs several coding agents at once. A <b>soundscape</b> plays what they are doing as quiet
+    ambient sound: thinking, reading, editing and running tests each sound different, so you can tell how the work is
+    going without looking. When an agent needs you (a question, an approval, a failure) it calls, clearly enough to
+    be heard over the rest.</p>
+  <p class="lede">Soundscapes are an experimental feature and off by default: Juggler plays a chime unless you choose
+    otherwise, from the bell in its header.</p>
+
+  <div class="section" id="listen">
+    <h2>One turn, three soundscapes</h2>
+    <p class="lede">The same half-minute of made-up work on each: the agent thinks, reads two files, searches, edits,
+      runs a test that fails twice, asks you a question at 0:18, fixes the bug, and finishes at 0:27.</p>
+    <div class="listen">
+      <figure class="listen-clip">
+        <figcaption><b>Orrery</b>, the default. Each conversation plays one voice in a slowly turning shared harmony,
+          with a clear figure for every moment that needs you.</figcaption>
+        <audio controls preload="none"><source src="assets/soundscapes/orrery-single-turn.mp3" type="audio/mpeg"></audio>
+      </figure>
+      <figure class="listen-clip">
+        <figcaption><b>Quiet.</b> Only a faint tick while an agent works, and alerts at full strength. Sparse work
+          sound, not quieter alerts.</figcaption>
+        <audio controls preload="none"><source src="assets/soundscapes/quiet-single-turn.mp3" type="audio/mpeg"></audio>
+      </figure>
+      <figure class="listen-clip">
+        <figcaption><b>Zen garden.</b> Water, wind and a chime for each conversation in a raked garden; a bamboo knock
+          when a turn is done. Everything you hear is synthesised: no recordings yet.</figcaption>
+        <audio controls preload="none"><source src="assets/soundscapes/zen-garden-single-turn.mp3" type="audio/mpeg"></audio>
+      </figure>
+    </div>
+  </div>
+
+  <div class="section" id="busy-room">
+    <h2>A call in a busy room</h2>
+    <p class="lede">Six agents working at once on Orrery. At 0:12 one of them asks a question; it is answered at 0:22,
+      and they all finish by 0:31. The call should cut through without making you jump.</p>
+    <div class="listen">
+      <figure class="listen-clip">
+        <figcaption><b>Orrery</b>, six agents, one question.</figcaption>
+        <audio controls preload="none"><source src="assets/soundscapes/orrery-call-busy.mp3" type="audio/mpeg"></audio>
+      </figure>
+    </div>
+    <p class="lede">These are the Soundscape Lab's own exports: each soundscape's code rendered offline at full volume,
+      as its <span class="q">Save as WAV</span> saves them, then encoded as MP3 for this page. Juggler also ships
+      Engine room and Mainframe, and plays everything quieter by default.</p>
+  </div>
+
+  <div class="section" id="send-sounds">
+    <h2>Send us sounds</h2>
+    <p class="lede">Most of what the built-in soundscapes play is synthesised, and each names slots a real recording
+      can fill. If you make sounds, you can send takes without touching any code: a maintainer wires them into the
+      Lab and the soundscape.</p>
+    <ul class="roadmap">
+      <li><b>The audio.</b> WAV files, one per take, named for what they are.</li>
+      <li><b>A note</b> saying which sound each is for (the soundscape and the cue, such as Zen garden's stream or
+        <em>Asking you a question</em>), loop points if a loop shouldn't loop end to end, where it came from (recorded,
+        synthesised, or a library and its licence), how to credit you, and that it may be redistributed under
+        Apache-2.0, the licence of Juggler's bundled soundscapes.</li>
+      <li><b>Where.</b> Zip them and attach the zip to a
+        <a href="https://github.com/juggler-ai/juggler/issues/new" target="_blank" rel="noopener">GitHub issue</a>
+        titled "Sounds: …", or post it in the <a href="https://discord.gg/HyqZwKvSMd" target="_blank" rel="noopener">Discord</a>.</li>
+    </ul>
+    <p class="lede">Two places to start:</p>
+    <ul class="roadmap">
+      <li><b>A question and an approval that cut through a busy room without startling.</b> Two short calls, clearly
+        different from each other: the question open and unresolved, the approval a knock at the door. They must carry
+        over six agents working, and not make you jump in a quiet room.</li>
+      <li><b>Water and bamboo for Zen garden.</b> A seamless stream loop, ten to thirty seconds, with no audible seam,
+        gentle enough to sit under an hour of work; and three or four bamboo knocks, each a little different, for a
+        finished turn.</li>
+    </ul>
+    <p class="lede">Sending sounds is not a code contribution. If you'd rather open a pull request yourself, that
+      follows the repository's
+      <a href="https://github.com/juggler-ai/juggler/blob/main/CONTRIBUTING.md#licensing-and-contributor-agreements" target="_blank" rel="noopener">contributor terms</a>.</p>
+  </div>
+
+  <div class="section" id="write-one">
+    <h2>Or write a soundscape</h2>
+    <p class="lede">A soundscape is a small JavaScript extension. Start from the kit's starter, then tune it in the
+      Soundscape Lab, where every sound is a button, with level meters and a check against the rules every soundscape
+      keeps. <a href="https://github.com/juggler-ai/juggler/blob/main/docs/writing-a-soundscape.md" target="_blank" rel="noopener">The guide to writing a soundscape</a>
+      covers the whole loop, recordings included.</p>
+    <p class="lede"><a href="https://github.com/juggler-ai/juggler/releases/latest" target="_blank" rel="noopener">Download Juggler</a>
+      for macOS, Windows or Linux.</p>
+  </div>
+
+  </main>
+
+  <footer class="foot">
+    <div class="row">
+      <a href="https://github.com/juggler-ai/juggler" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a>
+      <span class="sp">·</span>
+      <a href="https://discord.gg/HyqZwKvSMd" target="_blank" rel="noopener">Discord</a>
+      <span class="sp">·</span>
+      <a href="./">juggler.studio</a>
+      <span class="copy-r">© 2026 Julian Storer</span>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>

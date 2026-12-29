@@ -178,8 +178,13 @@ for (const file of htmlFiles) {
   if (/\sstyle\s*=/i.test(html)) fail(file, 'inline style attributes are not allowed; use CSS classes');
   if (/<script\b(?![^>]*\bsrc\s*=)[^>]*>/i.test(html)) fail(file, 'inline <script> blocks are not allowed; use external JS');
 
-  for (const match of html.matchAll(/<(?:script|img|source|image-slot)\b[^>]*\s(?:src|href)\s*=\s*["']([^"']+)["'][^>]*>/gi)) {
+  for (const match of html.matchAll(/<(?:script|img|source|image-slot|audio|video)\b[^>]*\s(?:src|href)\s*=\s*["']([^"']+)["'][^>]*>/gi)) {
     existsLocalAsset(file, match[1], 'src/href');
+  }
+  // Sound is the one thing a visitor can't scroll past: it plays when they ask.
+  for (const match of html.matchAll(/<audio\b[^>]*>/gi)) {
+    if (/\sautoplay\b/i.test(match[0])) fail(file, `audio must not autoplay: ${match[0]}`);
+    if (!/\scontrols\b/i.test(match[0])) fail(file, `audio needs controls, or it cannot be played: ${match[0]}`);
   }
   for (const match of html.matchAll(/<link\b[^>]*\shref\s*=\s*["']([^"']+)["'][^>]*>/gi)) {
     existsLocalAsset(file, match[1], 'href');
