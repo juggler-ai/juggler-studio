@@ -339,9 +339,6 @@ video.shot{object-fit:contain;}
 .feats li::before{content:'+';position:absolute;left:0;top:.5625rem;color:var(--accent);}
 .feats code{font-family:var(--mono);font-size:.8125rem;color:var(--ink);}
 .feats kbd{font-size:.75rem;}
-.tag{display:inline-block;padding:0 .375rem;border:.0625rem solid var(--accent);border-radius:.125rem;
-  font-size:.625rem;font-weight:600;letter-spacing:.06rem;text-transform:uppercase;
-  line-height:1.6;color:var(--accent);vertical-align:.0625rem;}
 
 /* code blocks (extensions page) — scroll sideways rather than wrap, so a copied
    line stays a copyable line */

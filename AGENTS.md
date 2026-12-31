@@ -31,7 +31,7 @@ not invoke `npm run ...` or other lint/check commands directly;
 | Path | Purpose |
 |------|---------|
 | `index.html` | The landing page. Loads `styles.css`, `main.js`, and `image-slot.js`. |
-| `features.html` | Every feature, one line each, grouped by area. Lines marked `official` are in the official binaries only. Keep it to what the current release ships. |
+| `features.html` | Every feature, one line each, grouped by area. Keep it to what the current release ships. |
 | `styles.css` | The site's stylesheet, shared by every page. |
 | `main.js` | Click-to-zoom lightbox for the page's screenshots/recordings. Plain ES5-style IIFE. |
 | `404.html` | Not-found page; reuses the same theme tokens. |

@@ -1,17 +1,17 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:08.247
+00:00:00.000 --> 00:00:08.545
 A group boxes related conversations together.
 
 2
-00:00:08.248 --> 00:00:15.757
+00:00:08.545 --> 00:00:15.811
 A git worktree is a workspace with its own branch and folder.
 
 3
-00:00:15.757 --> 00:00:22.516
+00:00:15.811 --> 00:00:22.385
 A conversation started in it runs in the worktree.
 
 4
-00:00:22.516 --> 00:00:27.919
+00:00:22.386 --> 00:00:27.674
 Its panel says what's left, and the worktree has a Git view of its own.

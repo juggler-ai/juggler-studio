@@ -50,8 +50,7 @@
 
   <h1>Everything it does, one line each.</h1>
   <p class="lede">The <a href="./">front page</a> makes the argument. This is the inventory: what's in the box today, one
-    line per feature, so you can find out whether it does the thing you need without reading a manual. Anything marked
-    <span class="tag">official</span> is in the official download, not in a build from source.</p>
+    line per feature, so you can find out whether it does the thing you need without reading a manual.</p>
 
   <nav class="feat-index" aria-label="Sections">
     <a href="#inspect">Inspecting</a>
@@ -261,8 +260,8 @@
       <li>The Terminal pin: shells on the Pinboard that keep their history across restarts.</li>
       <li>The agent can pin things for you to look at, or a page it has made.</li>
       <li>Pop a pinboard out into its own window or browser tab.</li>
-      <li>Review uncommitted, staged, unstaged, branch or last-commit changes — or any <code>git diff</code> range.</li>
-      <li>Comment on lines of a diff, then paste every comment into the prompt at once.</li>
+      <li>Compare uncommitted, staged, unstaged, branch or last-commit changes — or any <code>git diff</code> range.</li>
+      <li>Leave notes on lines of a diff; they go to the agent with your next message.</li>
       <li>Diffs side by side or unified, with as much context as you want, up to the whole file.</li>
       <li>Right-click any selection to put a reference to it in the prompt.</li>
       <li>Git status and task-progress cards in the sidebar.</li>
@@ -314,8 +313,8 @@
       <li>Works behind a reverse proxy such as <code>tailscale serve</code>.</li>
       <li>Remote viewers keep their own sound, Escape and diff settings.</li>
       <li>Sessions survive quits, relaunches and dropped connections — approvals included.</li>
-      <li>Direct P2P: reach a session from anywhere over WebRTC. <span class="tag">official</span></li>
-      <li>Cloudflare Tunnel: reach a session through your own <code>cloudflared</code>. <span class="tag">official</span></li>
+      <li>Direct P2P: reach a session from anywhere over WebRTC.</li>
+      <li>Cloudflare Tunnel: reach a session through your own <code>cloudflared</code>.</li>
     </ul>
   </div>
 
@@ -343,7 +342,8 @@
       <li>Find with <kbd>⌘F</kbd> in the conversation, the Pinboard or a properties view.</li>
       <li>Zoom and font size, remembered per project.</li>
       <li>Light, dark, or following the system.</li>
-      <li>Collapse runs of tool calls into one group with <kbd>⌥⌘G</kbd>.</li>
+      <li>Transcript detail from the header, or cycled with <kbd>⌥⌘G</kbd>: Detailed, Grouped or Quiet.</li>
+      <li>Quiet folds each turn's work away, leaving just your messages and the answers.</li>
       <li>Move through items with <kbd>⌥↑</kbd> and <kbd>⌥↓</kbd> without leaving the message box.</li>
       <li>Every shortcut listed with <kbd>⌘/</kbd>.</li>
       <li>Drafts are kept if you switch away mid-sentence.</li>
@@ -364,7 +364,7 @@
       <li><code>juggler doctor</code> checks a machine is ready to run it.</li>
       <li><code>juggler run "…"</code> runs one prompt unattended, for CI, and exits with a status.</li>
       <li>Build it yourself from the public source, Intel Macs included.</li>
-      <li>In-app updates on macOS and Windows. <span class="tag">official</span></li>
+      <li>In-app updates on macOS and Windows.</li>
     </ul>
   </div>
 
@@ -413,11 +413,9 @@
       <li>
         <h2>AGPLv3 application, permissive extension SDK</h2>
         <p>The application is AGPLv3; the extension SDK and bundled extensions are Apache-2.0, so extensions can remain
-          closed source. A build from
-          <a href="https://github.com/juggler-ai/juggler" target="_blank" rel="noopener">source</a> supports local and LAN
-          access; the official binaries add WAN modes — see
-          <a href="https://github.com/juggler-ai/juggler/blob/main/LICENSING.md" target="_blank" rel="noopener">LICENSING.md</a>
-          for the boundary.</p>
+          closed source. A few extras (remote access from outside your network, in-app updates) are only in the
+          download; <a href="https://github.com/juggler-ai/juggler/blob/main/LICENSING.md" target="_blank" rel="noopener">LICENSING.md</a>
+          has the details.</p>
       </li>
     </ul>
   </div>
